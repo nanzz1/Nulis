@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Nan kmu nulis?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      width: 400px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+
+    input, textarea, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: none;
+      font-size: 14px;
+    }
+
+    input, textarea {
+      outline: none;
+    }
+
+    textarea {
+      resize: none;
+    }
+
+    button {
+      margin-top: 15px;
+      background: #2575fc;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #6a11cb;
+    }
+
+    .hasil-container {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .hasil-container img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin-top: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    }
+
+    #downloadBtn {
+      display: none;
+      margin-top: 15px;
+      background: #28a745;
+    }
+
+    #downloadBtn:hover {
+      background: #218838;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📝 nan kamu nulis?</h2>
+
+    <form id="nulisForm">
+      <label>Tahun (waktu):</label>
+      <input type="text" id="waktu" value="2025">
+
+      <label>Hari:</label>
+      <input type="text" id="hari" value="Senin">
+
+      <label>Nama:</label>
+      <input type="text" id="nama" value="Nanzz">
+
+      <label>Kelas:</label>
+      <input type="text" id="kelas" value="XII RPL 1">
+
+      <label>Teks:</label>
+      <textarea id="text" rows="5">Hari ini saya belajar API</textarea>
+
+      <label>Tema (1–14):</label>
+      <input type="number" id="type" min="1" max="14" value="1">
+
+      <button type="button" onclick="generate()">✨ Buat Tulisan</button>
+    </form>
+
+    <div class="hasil-container">
+      <h3>Hasil:</h3>
+      <img id="hasil" src="" alt="Gambar tulisan muncul di sini">
+      <button id="downloadBtn" onclick="downloadImage()">⬇️ Download Gambar</button>
+    </div>
+  </div>
+
+  <script>
+    function generate() {
+  const waktu = document.getElementById("waktu").value;
+  const hari = document.getElementById("hari").value;
+  const nama = document.getElementById("nama").value;
+  const kelas = document.getElementById("kelas").value;
+  const text = document.getElementById("text").value;
+  const type = document.getElementById("type").value;
+
+  const url = `https://brat.siputzx.my.id/nulis?waktu=${encodeURIComponent(waktu)}&hari=${encodeURIComponent(hari)}&nama=${encodeURIComponent(nama)}&kelas=${encodeURIComponent(kelas)}&text=${encodeURIComponent(text)}&type=${encodeURIComponent(type)}`;
+
+  const hasilImg = document.getElementById("hasil");
+  hasilImg.src = url;
+
+  // kalau gambar udah load → langsung auto-download
+  hasilImg.onload = () => {
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "nulis_otomatis.png"; // nama file hasil download
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+}
+  </script>
+</body>
+</html>
